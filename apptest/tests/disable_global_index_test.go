@@ -34,7 +34,7 @@ func testLegacy157SingleUpgradeDowngrade(t *testing.T, disablePerDayIndex bool) 
 
 	storageDataPath := filepath.Join(tc.Dir(), "vmsingle")
 	metricIDCachePath := filepath.Join(storageDataPath, "cache", "metricID_tsid")
-	metricNameCachePath := filepath.Join(storageDataPath, "cache", "metricName_tsid")
+	metricNameCachePath := filepath.Join(storageDataPath, "cache", "metricID_metricName")
 
 	opts := testLegacy157Opts{
 		disablePerDayIndex: disablePerDayIndex,
@@ -82,7 +82,7 @@ func testLegacy157ClusterUpgradeDowngrade(t *testing.T, disablePerDayIndex bool)
 
 	storageDataPath := filepath.Join(tc.Dir(), "vmsingle")
 	metricIDCachePath := filepath.Join(storageDataPath, "cache", "metricID_tsid")
-	metricNameCachePath := filepath.Join(storageDataPath, "cache", "metricName_tsid")
+	metricNameCachePath := filepath.Join(storageDataPath, "cache", "metricID_metricName")
 
 	opts := testLegacy157Opts{
 		disablePerDayIndex: disablePerDayIndex,
@@ -148,7 +148,7 @@ func testLegacy157ClusterUpgradeDowngrade(t *testing.T, disablePerDayIndex bool)
 func testLegacy157UpgradeDowngrade(tc *apptest.TestCase, opts testLegacy157Opts) {
 	t := tc.T()
 
-	const numMetrics = 1
+	const numMetrics = 1000
 
 	now := time.Now().UTC()
 	start1 := time.Date(now.Year(), now.Month(), now.Day()-1, 0, 0, 0, 0, time.UTC).UnixMilli()
